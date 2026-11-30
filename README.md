@@ -1,8 +1,9 @@
 # SpielerPlus Bridge for Home Assistant
 
 [![CI](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml)
+[![HACS / Hassfest](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.3.0 preview](https://img.shields.io/badge/version-0.3.0%20preview-0f766e.svg)](docs/releases/v0.3.0.md)
+[![Version: 0.3.0](https://img.shields.io/badge/version-0.3.0-0f766e.svg)](https://github.com/FabusMingAI/spielerplus-bridge/releases/tag/v0.3.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **English** · [Deutsch](README.de.md)
@@ -11,14 +12,14 @@ Your next training, next match and sports week in Home Assistant. **SpielerPlus 
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sports overview with fictional team and event data"></p>
 
-> **v0.3.0 preview.** Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. These screenshots show the included German dashboard with fictional data. No published v0.3.0 release is implied by this preview.
+> **v0.3.0.** Requires Home Assistant 2026.10.1 or newer. Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. Screenshots use fictional data. **Optional account/attendance access is experimental** and depends on unofficial HTML parsing; calendar-only setup needs no account password.
 
 > [!NOTE]
 > An independent, unofficial project. It is not affiliated with SpielerPlus. Calendar-only setup uses a private subscription. Optional account sign-in adds read-only attendance data; it never submits an RSVP or changes events.
 
 ## What you get
 
-- **Optional attendance:** your own next-training/game response, aggregate group counts and separate meeting/start times, using a privately configured account.
+- **Experimental optional attendance:** your own next-training/game response, aggregate group counts and separate meeting/start times, using a privately configured account.
 
 - **Next training and next match** as timestamp sensors, with title, location, description, event link and coordinates when present in the feed.
 - **A countdown** to the next upcoming or ongoing event, updated every minute; ongoing events show zero until they end.
@@ -58,7 +59,9 @@ This project is **not in the HACS default catalogue**.
 2. Download **SpielerPlus Bridge** and restart Home Assistant.
 3. Open **Settings → Devices & services → Add integration → SpielerPlus Calendar**.
 
-For an unreleased preview, use the source branch from its pull request or wait for a published release. The default branch/release may not yet include preview features.
+Select the latest published release in HACS. The optional MCP server and dashboard examples outside `custom_components/spielerplus` are installed separately.
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=spielerplus-bridge&category=integration)
 
 ### Manual installation
 
@@ -113,7 +116,7 @@ Change events include `entry_id`, `change` (`added`, `updated`, `removed`), `uid
 
 Changes are detected on successful polling, not pushed immediately by SpielerPlus. Expired events and events merely entering the rolling fetch horizon do not generate removal/addition notifications. The cache covers yesterday through the next 366 days.
 
-## Optional attendance account
+## Experimental optional attendance account
 
 Open the configured integration → **Configure → Connect SpielerPlus account**. Enter your email/password only in the local HA dialog, then select the membership belonging to the calendar. Four optional entities are added: next-training attendance, next-game attendance, last successful account fetch and account connection. They expose your own response, counts for accepted/uncertain/declined/pending/not nominated, plus meeting/start/end times when provided.
 

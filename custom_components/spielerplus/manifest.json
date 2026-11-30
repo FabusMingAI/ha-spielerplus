@@ -1,16 +1,16 @@
 {
   "domain": "spielerplus",
   "name": "SpielerPlus Calendar",
-  "version": "0.3.0",
-  "documentation": "https://github.com/FabusMingAI/spielerplus-bridge",
-  "issue_tracker": "https://github.com/FabusMingAI/spielerplus-bridge/issues",
-  "codeowners": [],
+  "codeowners": ["@FabusMingAI"],
   "config_flow": true,
+  "documentation": "https://github.com/FabusMingAI/spielerplus-bridge",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/FabusMingAI/spielerplus-bridge/issues",
   "requirements": [
-    "icalendar>=6.0.0,<8",
-    "recurring-ical-events>=3.0.0,<5",
-    "beautifulsoup4>=4.12,<5"
-  ]
+    "beautifulsoup4>=4.13.3",
+    "icalendar>=6.3.1",
+    "recurring-ical-events==3.8.2"
+  ],
+  "version": "0.3.0"
 }

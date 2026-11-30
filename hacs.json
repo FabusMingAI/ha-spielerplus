@@ -1,7 +1,4 @@
 {
   "name": "SpielerPlus Bridge",
-  "render_readme": true,
-  "domains": [
-    "spielerplus"
-  ]
+  "homeassistant": "2026.10.1"
 }

@@ -108,7 +108,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Attendance (optional)",
+        "title": "Attendance (optional, experimental)",
         "menu_options": {
           "account": "Connect SpielerPlus account",
           "disable": "Remove account sign-in",
@@ -117,7 +117,7 @@
       },
       "account": {
         "title": "SpielerPlus sign-in",
-        "description": "Read-only access to your response and aggregate counts. Credentials are stored in local Home Assistant configuration and may be included in backups. No member names or absence reasons are imported. Additional sign-in steps such as 2FA are not yet automated.",
+        "description": "Experimental HTML adapter: SpielerPlus website changes can interrupt access. Read-only access to your response and aggregate counts. Credentials are stored in local Home Assistant configuration and may be included in backups. No member names or absence reasons are imported. Additional sign-in steps such as 2FA are not yet automated.",
         "data": {
           "email": "Email address",
           "password": "Password"

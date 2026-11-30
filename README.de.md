@@ -1,8 +1,9 @@
 # SpielerPlus Bridge für Home Assistant
 
 [![CI](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml)
+[![HACS / Hassfest](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.3.0 Vorschau](https://img.shields.io/badge/version-0.3.0%20Vorschau-0f766e.svg)](docs/releases/v0.3.0.md)
+[![Version: 0.3.0](https://img.shields.io/badge/version-0.3.0-0f766e.svg)](https://github.com/FabusMingAI/spielerplus-bridge/releases/tag/v0.3.0)
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [English](README.md) · **Deutsch**
@@ -11,14 +12,14 @@ Nächstes Training, nächstes Spiel und die Sportwoche in Home Assistant. **Spie
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sportübersicht mit erfundenen Team- und Termindaten"></p>
 
-> **Vorschau auf v0.3.0.** Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Die Screenshots zeigen das enthaltene Dashboard mit erfundenen Daten. Die Vorschau bedeutet nicht, dass v0.3.0 bereits veröffentlicht ist.
+> **v0.3.0.** Benötigt Home Assistant 2026.10.1 oder neuer. Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Screenshots verwenden erfundene Daten. **Die optionale Konto-/Teilnahmeabfrage ist experimentell** und verwendet einen inoffiziellen HTML-Adapter; die reine Kalenderanbindung benötigt kein Kontopasswort.
 
 > [!NOTE]
 > Ein unabhängiges, inoffizielles Projekt ohne Verbindung zu SpielerPlus. Die Kalenderanbindung verwendet ein privates Abonnement. Eine freiwillige Kontoanmeldung ergänzt lesende Teilnahmedaten; sie gibt keine Zu-/Absagen ab und ändert keine Termine.
 
 ## Funktionen
 
-- **Optionale Teilnahme:** eigener Status für nächstes Training/Spiel, Gruppen-Zähler und getrennte Treff-/Beginnzeiten über ein privat eingerichtetes Konto.
+- **Experimentelle optionale Teilnahme:** eigener Status für nächstes Training/Spiel, Gruppen-Zähler und getrennte Treff-/Beginnzeiten über ein privat eingerichtetes Konto.
 
 - **Nächstes Training und nächstes Spiel** als Zeitstempel-Sensoren, mit Titel, Ort, Beschreibung, Terminlink und Koordinaten, soweit der Feed diese liefert.
 - **Countdown** bis zum nächsten kommenden oder laufenden Termin, minütlich aktualisiert. Bei einem laufenden Termin steht er bis zum Ende auf null.
@@ -58,7 +59,9 @@ Das Projekt ist **nicht im HACS-Standardkatalog** enthalten.
 2. **SpielerPlus Bridge** herunterladen und Home Assistant neu starten.
 3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → SpielerPlus Calendar** öffnen.
 
-Für eine noch unveröffentlichte Vorschau den Quellcode-Zweig des Pull Requests verwenden oder auf ein veröffentlichtes Release warten. Standardzweig und veröffentlichte Version können die Vorschaufunktionen noch nicht enthalten.
+In HACS das neueste veröffentlichte Release auswählen. Der optionale MCP-Server und die Dashboard-Beispiele außerhalb von `custom_components/spielerplus` werden separat installiert.
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=spielerplus-bridge&category=integration)
 
 ### Manuell
 
@@ -113,7 +116,7 @@ Die Entitäts-IDs entstehen aus Kalendername und HA-Sprache. Die folgenden stabi
 
 Änderungen werden beim erfolgreichen Abruf erkannt, nicht unmittelbar von SpielerPlus zugestellt. Abgelaufene Termine und Termine, die lediglich in das rollierende Abruffenster eintreten, erzeugen keine Entfernungs-/Hinzufügen-Meldungen. Der Cache umfasst gestern bis zu den nächsten 366 Tagen.
 
-## Optionale Kontoanmeldung für Teilnahme
+## Experimentelle optionale Kontoanmeldung für Teilnahme
 
 Die eingerichtete Integration öffnen → **Konfigurieren → SpielerPlus-Konto verbinden**. E-Mail und Passwort ausschließlich im lokalen HA-Dialog eingeben, danach die zum Kalender passende Mitgliedschaft auswählen. Vier optionale Entitäten kommen hinzu: Teilnahme nächstes Training, Teilnahme nächstes Spiel, letzter Kontoabruf und Kontoverbindung. Sie liefern den eigenen Status, Zähler für Zusagen/Unsicher/Absagen/Offen/Nicht nominiert sowie gegebenenfalls Treff-, Beginn- und Endzeit.
 

@@ -1,6 +1,9 @@
 # Changelog / Änderungsprotokoll
 
-## 0.3.0 — preview / Vorschau — 2026-11-22
+## 0.3.0 — 2026-11-30
+
+- EN: First published release; HACS/Hassfest validation, local integration branding, maintained metadata and Home Assistant-compatible dependency constraints. Requires Home Assistant 2026.10.1+. Optional account/attendance access remains experimental.
+- DE: Erstes veröffentlichtes Release; HACS-/Hassfest-Prüfung, eigenes Integrationssymbol, gepflegte Metadaten und mit Home Assistant kompatible Abhängigkeiten. Benötigt Home Assistant 2026.10.1+. Die optionale Konto-/Teilnahmeabfrage bleibt experimentell.
 
 - EN: Multiple children using one account: reuse locally stored credentials, select a membership per entry, discover calendar links when available, and generate a family dashboard with separate child tabs and a combined sports week.
 - DE: Mehrere Kinder über ein Konto: lokal gespeicherte Anmeldung übernehmen, Mitgliedschaft je Eintrag wählen, verfügbare Kalenderlinks erkennen und ein Familien-Dashboard mit eigenen Kind-Tabs und gemeinsamer Sportwoche erzeugen.
