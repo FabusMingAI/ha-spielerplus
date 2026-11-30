@@ -3,12 +3,15 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers import config_validation as cv
 from datetime import timedelta
 import logging
 import voluptuous as vol
 
 from .const import DOMAIN
 from .coordinator import SpielerPlusCoordinator
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 _LOGGER = logging.getLogger(__name__)
 
