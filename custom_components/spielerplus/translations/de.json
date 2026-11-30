@@ -108,7 +108,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Teilnahme (optional)",
+        "title": "Teilnahme (optional, experimentell)",
         "menu_options": {
           "account": "SpielerPlus-Konto verbinden",
           "disable": "Kontoanmeldung entfernen",
@@ -117,7 +117,7 @@
       },
       "account": {
         "title": "SpielerPlus-Anmeldung",
-        "description": "Nur lesender Zugriff auf den eigenen Status und Teilnahme-Zähler. Die Zugangsdaten werden in der lokalen Home-Assistant-Konfiguration gespeichert und können in Sicherungen enthalten sein. Keine Namen oder Abwesenheitsgründe werden übernommen. Zusätzliche Anmeldeschritte wie 2FA werden noch nicht automatisiert unterstützt.",
+        "description": "Experimenteller HTML-Adapter: Änderungen der SpielerPlus-Webseite können den Abruf unterbrechen. Nur lesender Zugriff auf den eigenen Status und Teilnahme-Zähler. Die Zugangsdaten werden in der lokalen Home-Assistant-Konfiguration gespeichert und können in Sicherungen enthalten sein. Keine Namen oder Abwesenheitsgründe werden übernommen. Zusätzliche Anmeldeschritte wie 2FA werden noch nicht automatisiert unterstützt.",
         "data": {
           "email": "E-Mail-Adresse",
           "password": "Passwort"

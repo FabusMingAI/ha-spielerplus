@@ -36,6 +36,7 @@ See [docs/screenshots/README.md](docs/screenshots/README.md). Public screenshots
 2. Run parser tests, runtime tests and configuration validation. Test the dashboard on desktop and mobile sizes in an isolated instance.
 3. Check relative documentation links, JSON/YAML syntax and private-URL scans; review every staged file, including images.
 4. Open a pull request, wait for CI and review the final source diff.
-5. After merging, tag the reviewed commit and publish a GitHub Release using `docs/releases/vX.Y.Z.md`. Update preview wording/badges when the release is actually published.
+5. Require passing CI, HACS and Hassfest checks without ignored validators; HACS checks repository description/topics, license and local brand icons as well.
+6. After merging, tag the reviewed commit and publish a GitHub Release using `docs/releases/vX.Y.Z.md`. Update preview wording/badges when the release is actually published.
 
 Never include `.storage`, `.env`, test-instance configuration, raw ICS exports or real-calendar screenshots in a release.
