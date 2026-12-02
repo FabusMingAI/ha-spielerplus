@@ -1,5 +1,7 @@
--r spielerplus_mcp/requirements.txt
-beautifulsoup4>=4.12,<5
+beautifulsoup4>=4.13.3,<5
+aiohttp>=3.11,<4
+icalendar>=6.3.1,<8
+recurring-ical-events==3.8.2
 pytest
 pyyaml
 ruff

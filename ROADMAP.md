@@ -18,7 +18,7 @@
 - [ ] Additional authentication challenge support without weakening account protections
 - [ ] User-configurable classification overrides and polling preferences
 - [ ] Persist change baselines/history across restart
-- [ ] Authenticated remote MCP gateway
+- [ ] Authenticated remote MCP gateway (tracked in the separate spielerplus-mcp repository)
 - [ ] Automatic dashboard setup with explicit ownership and customization preservation
 - [ ] HACS release packaging and catalogue submission
 - [ ] Production deployment with backup, after explicit request

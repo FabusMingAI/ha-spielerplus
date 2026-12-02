@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/FabusMingAI/spielerplus-mcp",
+  "revision": "ce183f091da660847a41ebdc1a5e40a5c4d738d6",
+  "version": "0.1.0",
+  "sha256": {
+    "__init__.py": "841b822b3f046f4fedfdf4b53dfb82a52475e438fd693aae9d3630d4de88a3c4",
+    "account.py": "a7e73120997195c8121b5ce404df51bf6a87b133551ec4d00456067ada471c75",
+    "attendance.py": "87975766e65c84041f2f8daba618e8dadf0174d427ed258a5a1f76ef820b901a",
+    "config_helpers.py": "4954e74e5a5a874094d9c68abce8abf20174a1ec639606138b8449bcd16922cf",
+    "events.py": "ec31ddfe8ea5c04806463d2830a3c2ee9c79888ef4a6b8e1245c449ab87edec0"
+  }
+}

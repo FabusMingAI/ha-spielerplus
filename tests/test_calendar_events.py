@@ -9,13 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-spec = importlib.util.spec_from_file_location(
-    "spielerplus_event_records",
-    Path(__file__).parents[1] / "custom_components/spielerplus/events.py",
-)
-events = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = events
-spec.loader.exec_module(events)
+from spielerplus_client import events
 TZ = ZoneInfo("Europe/Berlin")
 NOW = datetime(2026, 11, 22, 12, tzinfo=TZ)
 START = datetime(2026, 11, 25, 17, 45, tzinfo=TZ)

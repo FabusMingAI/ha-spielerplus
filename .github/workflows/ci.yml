@@ -23,8 +23,9 @@ jobs:
           pip install -r requirements-dev.txt
       - name: Validate repository metadata and docs
         run: python scripts/validate_repository.py
+          python scripts/vendor_client.py
       - name: Compile source
-        run: python -m compileall -q spielerplus_mcp custom_components tests tests_ha scripts
+        run: python -m compileall -q custom_components tests tests_ha scripts
       - name: Run tests
         run: python -m pytest -q
       - name: Scan for private ICS credentials

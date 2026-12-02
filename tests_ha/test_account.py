@@ -137,7 +137,7 @@ class AccountTests(IsolatedAsyncioTestCase):
     async def test_total_html_limit_and_sanitized_failures(self):
         client = SpielerPlusAccount("demo@example.invalid", "FICTIONAL_PASSWORD")
         client._session = Session(Response(body=b"a" * 50))
-        with patch("custom_components.spielerplus.account.MAX_HTML_BYTES", 10):
+        with patch("custom_components.spielerplus._vendor.spielerplus_client.account.MAX_HTML_BYTES", 10):
             with self.assertRaises(AccountError) as error:
                 await client._request("GET", "/events/index")
         self.assertEqual(str(error.exception), "response_too_large")

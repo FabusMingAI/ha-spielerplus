@@ -60,6 +60,8 @@ for language in ["en", "de"]:
     ]:
         if key not in translated["entity"]["sensor"]:
             errors.append(f"Missing {language} sensor translation: {key}")
+import subprocess
+subprocess.run([sys.executable, str(ROOT / "scripts/vendor_client.py")], check=True)
 if errors:
     print("\n".join(errors))
     sys.exit(1)

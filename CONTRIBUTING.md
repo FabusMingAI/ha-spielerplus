@@ -8,10 +8,10 @@ python3 -m venv .venv
 pip install -r requirements-dev.txt
 python scripts/validate_repository.py
 python -m pytest -q
-python -m compileall -q spielerplus_mcp custom_components tests tests_ha
+python -m compileall -q custom_components tests tests_ha
 ```
 
-`tests/test_calendar_events.py` loads the pure event module without importing the Home Assistant lifecycle. It checks timezone/all-day handling, recurrence identity, moved events, cancellation, metadata, link filtering, truncated data and rolling comparison windows. Existing tests cover the MCP feed and configuration.
+`tests/test_calendar_events.py` loads the pure event module without importing the Home Assistant lifecycle. It checks timezone/all-day handling, recurrence identity, moved events, cancellation, metadata, link filtering, truncated data and rolling comparison windows. The MCP server and shared client have separate tests in the spielerplus-mcp repository.
 
 ## Home Assistant runtime tests
 
@@ -40,3 +40,7 @@ See [docs/screenshots/README.md](docs/screenshots/README.md). Public screenshots
 6. After merging, tag the reviewed commit and publish a GitHub Release using `docs/releases/vX.Y.Z.md`. Update preview wording/badges when the release is actually published.
 
 Never include `.storage`, `.env`, test-instance configuration, raw ICS exports or real-calendar screenshots in a release.
+
+## Shared client updates
+
+See [architecture](docs/ARCHITECTURE.md). Import only a reviewed, clean client commit with `python scripts/vendor_client.py --source /path/to/spielerplus-mcp`; never edit `_vendor` directly.

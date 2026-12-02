@@ -7,3 +7,8 @@ __pycache__/
 .pytest_cache/
 .coverage
 spielerplus_mcp/config.json
+
+build/
+dist/
+*.egg-info/
+.ruff_cache/

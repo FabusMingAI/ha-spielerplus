@@ -20,7 +20,7 @@ def load(name):
     return module
 
 
-helpers = load("config_helpers")
+from spielerplus_client import config_helpers as helpers
 dashboard = load("dashboard")
 URL = "https://www.spielerplus.de/events/ics?t=EXAMPLE&u=EXAMPLE"
 
@@ -149,7 +149,7 @@ def test_symlink_and_duplicate_entry_are_rejected(tmp_path):
 def test_premium_placeholder_is_not_a_real_calendar():
     from types import SimpleNamespace
 
-    calendar_notice = load("events").calendar_notice
+    from spielerplus_client.events import calendar_notice
 
     assert (
         calendar_notice([SimpleNamespace(title="Premium-Feature")])
