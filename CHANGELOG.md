@@ -1,5 +1,13 @@
 # Changelog / Änderungsprotokoll
 
+## 0.4.0
+
+- Rename the HA repository to ha-spielerplus, retaining existing history.
+- Extract the independent local stdio server into spielerplus-mcp.
+- Bundle the shared client with reviewed source revision and SHA-256 verification.
+- Preserve the spielerplus domain, config-entry schema and entity identities.
+- Document installation, migration, rollback and independent release processes.
+
 ## 0.3.0 — 2026-11-30
 
 - EN: First published release; HACS/Hassfest validation, local integration branding, maintained metadata and Home Assistant-compatible dependency constraints. Requires Home Assistant 2026.10.1+. Optional account/attendance access remains experimental.

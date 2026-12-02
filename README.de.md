@@ -1,21 +1,23 @@
-# SpielerPlus Bridge für Home Assistant
+# SpielerPlus für Home Assistant
 
-[![CI](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml)
-[![HACS / Hassfest](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml)
+[![CI](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml)
+[![HACS / Hassfest](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.3.0](https://img.shields.io/badge/version-0.3.0-0f766e.svg)](https://github.com/FabusMingAI/spielerplus-bridge/releases/tag/v0.3.0)
+[![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.0)
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [English](README.md) · **Deutsch**
 
-Nächstes Training, nächstes Spiel und die Sportwoche in Home Assistant. **SpielerPlus Bridge** liest dein privates SpielerPlus-Kalenderabonnement und macht daraus Entitäten für Dashboards und Automationen – mit einem gemeinsamen Abruf pro Team.
+Nächstes Training, nächstes Spiel und die Sportwoche in Home Assistant. **SpielerPlus** liest dein privates SpielerPlus-Kalenderabonnement und macht daraus Entitäten für Dashboards und Automationen – mit einem gemeinsamen Abruf pro Team.
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sportübersicht mit erfundenen Team- und Termindaten"></p>
 
-> **v0.3.0.** Benötigt Home Assistant 2026.10.1 oder neuer. Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Screenshots verwenden erfundene Daten. **Die optionale Konto-/Teilnahmeabfrage ist experimentell** und verwendet einen inoffiziellen HTML-Adapter; die reine Kalenderanbindung benötigt kein Kontopasswort.
+> **v0.4.0.** Benötigt Home Assistant 2026.10.1 oder neuer. Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Screenshots verwenden erfundene Daten. **Die optionale Konto-/Teilnahmeabfrage ist experimentell** und verwendet einen inoffiziellen HTML-Adapter; die reine Kalenderanbindung benötigt kein Kontopasswort.
 
 > [!NOTE]
 > Ein unabhängiges, inoffizielles Projekt ohne Verbindung zu SpielerPlus. Die Kalenderanbindung verwendet ein privates Abonnement. Eine freiwillige Kontoanmeldung ergänzt lesende Teilnahmedaten; sie gibt keine Zu-/Absagen ab und ändert keine Termine.
+
+> Projektaufteilung: Home Assistant bleibt hier; MCP liegt unter [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp). Für bestehende Installationen: [Migrationsanleitung](docs/MIGRATION.md).
 
 ## Funktionen
 
@@ -29,7 +31,7 @@ Nächstes Training, nächstes Spiel und die Sportwoche in Home Assistant. **Spie
 - **Ein Abonnement, ein Abruf:** Kalender und Sensoren teilen sich einen Coordinator. Regulärer Abruf alle 15 Minuten; die minütliche Countdown-Aktualisierung erzeugt keine HTTP-Anfrage.
 - **Mehrere Teams:** Pro privatem Abonnement eine Integration hinzufügen.
 - **Anpassbare Dashboard-Vorlage** mit normalen Home-Assistant-Karten, ohne zusätzliche Frontend-Abhängigkeiten.
-- **Optionaler MCP-Server:** `list_teams` und `list_events` über lokales stdio.
+- **Eigenständiges MCP-Projekt:** [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp) für lokale KI-Anbindung über stdio.
 
 Training und Spiel werden anhand eindeutiger Wörter im Titel erkannt, etwa `Training`, `Spiel`, `Match` und `Turnier`. Nicht erkannte Titel bleiben als sonstige Termine im Kalender und in der Wochenliste. Die Einordnung ist kein offizieller SpielerPlus-Termintyp.
 
@@ -55,13 +57,13 @@ Die Screenshots stammen aus Home Assistant und verwenden [erfundene Demo-Entitä
 
 Das Projekt ist **nicht im HACS-Standardkatalog** enthalten.
 
-1. In HACS unter **Benutzerdefinierte Repositories** die Adresse `https://github.com/FabusMingAI/spielerplus-bridge` mit Kategorie **Integration** hinzufügen.
-2. **SpielerPlus Bridge** herunterladen und Home Assistant neu starten.
+1. In HACS unter **Benutzerdefinierte Repositories** die Adresse `https://github.com/FabusMingAI/ha-spielerplus` mit Kategorie **Integration** hinzufügen.
+2. **SpielerPlus** herunterladen und Home Assistant neu starten.
 3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → SpielerPlus Calendar** öffnen.
 
-In HACS das neueste veröffentlichte Release auswählen. Der optionale MCP-Server und die Dashboard-Beispiele außerhalb von `custom_components/spielerplus` werden separat installiert.
+In HACS das neueste veröffentlichte Release auswählen. Dashboard-Beispiele außerhalb von `custom_components/spielerplus` werden separat installiert. MCP liegt im eigenen Repository.
 
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=spielerplus-bridge&category=integration)
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=ha-spielerplus&category=integration)
 
 ### Manuell
 
@@ -128,32 +130,22 @@ Die Abdeckung umfasst die **ersten fünf aufgelisteten Termine**, ohne Nachladen
 
 Der Zugriff liest Webseiten und ist keine offiziell unterstützte API. Zusätzliche Anmeldeschritte (2FA/CAPTCHA) werden nicht automatisiert; Schutzfunktionen nicht deaktivieren. Nach eindeutig abgelehnter Anmeldung erfolgen bis zur Neukonfiguration keine automatischen weiteren Loginversuche. [Details und Prüfung](docs/releases/v0.3.0.md).
 
-## MCP (optional)
+## MCP
 
-Voraussetzung: Python 3.11+.
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r spielerplus_mcp/requirements.txt
-python -m spielerplus_mcp.server
-```
-
-`SPIELERPLUS_CALENDARS` privat über die Umgebung des MCP-Hosts bereitstellen: ein JSON-Objekt mit Anzeigenamen und privaten URLs. Optional ist `SPIELERPLUS_TIMEZONE`, Standard `Europe/Berlin`. Ohne konfigurierte Feeds liefern die Werkzeuge leere Listen.
-
-Das ist ein **lokaler stdio-Server**, kein authentifizierter Remote-MCP-Dienst. Durch die Installation wird ChatGPT nicht automatisch verbunden. Dafür ist ein unterstützter Host oder ein gesondertes authentifiziertes Gateway erforderlich.
+Der eigenständige MCP-Server liegt jetzt unter [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp).
+Home Assistant benötigt keinen MCP-Server. Siehe [Migration](docs/MIGRATION.md) und [Architektur](docs/ARCHITECTURE.md).
 
 ## Datenschutz und Grenzen
 
 - Der Abonnement-Link gewährt Kalenderzugriff. Home Assistant speichert ihn lokal in der Konfiguration. Er gehört nicht in Screenshots, Issues, Git oder Diagnoseexporte. Siehe [SECURITY.md](SECURITY.md).
-- Downloads erlauben nur den offiziellen HTTPS-ICS-Endpunkt, folgen keinen Weiterleitungen und sind insgesamt auf 5 MB begrenzt. Der MCP-Server unterdrückt HTTP-Request-Info-Logs.
+- Downloads erlauben nur den offiziellen HTTPS-ICS-Endpunkt, folgen keinen Weiterleitungen und sind insgesamt auf 5 MB begrenzt.
 - Koordinaten, Beschreibungen und normale Terminlinks hängen vom Feed ab. Terminlinks werden gefiltert, damit Abonnement-URLs nicht als Entitätslinks erscheinen.
 - Die optionale Teilnahmefunktion liest nur den eigenen Status und Gruppen-Zähler. Schreibende Zu-/Absagen, Chat, Aufstellungen, Namenslisten und Terminbearbeitung sind nicht enthalten. Siehe [Zugriff und Abdeckung](docs/ATTENDANCE.md).
 - Die Installation richtet keinen kostenpflichtigen Routendienst, keine Handybenachrichtigungen und keinen Produktivbetrieb ein.
 
 ## Entwicklung und Versionen
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md), [Changelog](CHANGELOG.md), [Release Notes v0.3.0](docs/releases/v0.3.0.md) und [Roadmap](ROADMAP.md). Issues und Pull Requests sind willkommen; bitte erfundene Beispiele verwenden und private URLs entfernen.
+Siehe [CONTRIBUTING.md](CONTRIBUTING.md), [Changelog](CHANGELOG.md), [Release Notes v0.4.0](docs/releases/v0.4.0.md) und [Roadmap](ROADMAP.md). Issues und Pull Requests sind willkommen; bitte erfundene Beispiele verwenden und private URLs entfernen.
 
 ## Lizenz
 

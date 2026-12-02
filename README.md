@@ -1,21 +1,23 @@
-# SpielerPlus Bridge for Home Assistant
+# SpielerPlus for Home Assistant
 
-[![CI](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/ci.yml)
-[![HACS / Hassfest](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/spielerplus-bridge/actions/workflows/validate.yml)
+[![CI](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml)
+[![HACS / Hassfest](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.3.0](https://img.shields.io/badge/version-0.3.0-0f766e.svg)](https://github.com/FabusMingAI/spielerplus-bridge/releases/tag/v0.3.0)
+[![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **English** · [Deutsch](README.de.md)
 
-Your next training, next match and sports week in Home Assistant. **SpielerPlus Bridge** reads your private SpielerPlus calendar subscription and turns it into useful entities for dashboards and automations — with one shared fetch per team.
+Your next training, next match and sports week in Home Assistant. **SpielerPlus** reads your private SpielerPlus calendar subscription and turns it into useful entities for dashboards and automations — with one shared fetch per team.
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sports overview with fictional team and event data"></p>
 
-> **v0.3.0.** Requires Home Assistant 2026.10.1 or newer. Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. Screenshots use fictional data. **Optional account/attendance access is experimental** and depends on unofficial HTML parsing; calendar-only setup needs no account password.
+> **v0.4.0.** Requires Home Assistant 2026.10.1 or newer. Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. Screenshots use fictional data. **Optional account/attendance access is experimental** and depends on unofficial HTML parsing; calendar-only setup needs no account password.
 
 > [!NOTE]
 > An independent, unofficial project. It is not affiliated with SpielerPlus. Calendar-only setup uses a private subscription. Optional account sign-in adds read-only attendance data; it never submits an RSVP or changes events.
+
+> Repository split: Home Assistant continues here; MCP moved to [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp). Existing installations: read the [migration guide](docs/MIGRATION.md).
 
 ## What you get
 
@@ -29,7 +31,7 @@ Your next training, next match and sports week in Home Assistant. **SpielerPlus 
 - **One subscription, one fetch:** calendar and sensors share a coordinator. Normal polling is every 15 minutes; minute-by-minute countdown updates make no HTTP requests.
 - **Multiple teams:** add one integration entry per private subscription.
 - **A ready-to-adapt dashboard** using standard Home Assistant cards. No custom frontend dependencies.
-- **Optional MCP server:** `list_teams` and `list_events` over local stdio.
+- **Separate MCP project:** [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp) provides local stdio tools for AI assistants.
 
 Training/match classification uses explicit words in the title, such as `Training`, `Spiel`, `Match` and `Turnier`. Unrecognized titles stay in the calendar and weekly list as other events; classification is not an official SpielerPlus event type.
 
@@ -55,13 +57,13 @@ Screenshots are from Home Assistant using [fictional fixture entities](docs/scre
 
 This project is **not in the HACS default catalogue**.
 
-1. In HACS, open **Custom repositories**, add `https://github.com/FabusMingAI/spielerplus-bridge` and choose **Integration**.
-2. Download **SpielerPlus Bridge** and restart Home Assistant.
+1. In HACS, open **Custom repositories**, add `https://github.com/FabusMingAI/ha-spielerplus` and choose **Integration**.
+2. Download **SpielerPlus** and restart Home Assistant.
 3. Open **Settings → Devices & services → Add integration → SpielerPlus Calendar**.
 
-Select the latest published release in HACS. The optional MCP server and dashboard examples outside `custom_components/spielerplus` are installed separately.
+Select the latest published release in HACS. Dashboard examples outside `custom_components/spielerplus` are installed separately. MCP is maintained in its own repository.
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=spielerplus-bridge&category=integration)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FabusMingAI&repository=ha-spielerplus&category=integration)
 
 ### Manual installation
 
@@ -128,32 +130,22 @@ Coverage is the **first five listed events**, without pagination. Only an exact 
 
 This is an unofficial HTML adapter, not a supported public API. Additional login challenges (2FA/CAPTCHA) are not automated; do not disable account protections. Confirmed authentication failures suspend automatic login retries until reconfiguration. [Details and validation](docs/releases/v0.3.0.md).
 
-## MCP (optional)
+## MCP
 
-Requires Python 3.11+:
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r spielerplus_mcp/requirements.txt
-python -m spielerplus_mcp.server
-```
-
-Provide `SPIELERPLUS_CALENDARS` privately through your MCP host environment as a JSON object mapping display names to private URLs. Optional `SPIELERPLUS_TIMEZONE` defaults to `Europe/Berlin`. Without configured feeds the tools return empty lists.
-
-This is a **local stdio server**, not an authenticated remote MCP service. Installing it does not connect ChatGPT automatically; a supported host or a separately implemented authenticated gateway is needed.
+Der eigenständige MCP-Server liegt jetzt unter [spielerplus-mcp](https://github.com/FabusMingAI/spielerplus-mcp).
+Home Assistant does not need the MCP server. See [migration](docs/MIGRATION.md) and [architecture](docs/ARCHITECTURE.md).
 
 ## Privacy and limits
 
 - The subscription URL grants calendar access. Home Assistant stores it in its local configuration; do not put it in screenshots, issues, Git or diagnostic exports. See [SECURITY.md](SECURITY.md).
-- Downloads accept only the official HTTPS ICS endpoint, disable redirects and enforce a cumulative 5 MB limit. HTTP request INFO logging is suppressed by the MCP server.
+- Downloads accept only the official HTTPS ICS endpoint, disable redirects and enforce a cumulative 5 MB limit.
 - Coordinates, descriptions and ordinary event links depend on what the feed contains. Event links are filtered so subscription URLs are not exposed as entity links.
 - Optional attendance is read-only and aggregate-only. RSVP changes, chat, lineups, member-name lists and event editing are not implemented. See [access and coverage notes](docs/ATTENDANCE.md).
 - No paid external routing service, phone notifications or production deployment is configured by installing this integration.
 
 ## Development and releases
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [changelog](CHANGELOG.md), [v0.3.0 release notes](docs/releases/v0.3.0.md) and [roadmap](ROADMAP.md). Issues and pull requests are welcome; use fictional examples and remove private URLs.
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [changelog](CHANGELOG.md), [v0.4.0 release notes](docs/releases/v0.4.0.md) and [roadmap](ROADMAP.md). Issues and pull requests are welcome; use fictional examples and remove private URLs.
 
 ## License
 

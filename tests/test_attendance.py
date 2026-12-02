@@ -6,13 +6,7 @@ import sys
 
 import pytest
 
-spec = importlib.util.spec_from_file_location(
-    "spielerplus_attendance_records",
-    Path(__file__).parents[1] / "custom_components/spielerplus/attendance.py",
-)
-module = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = module
-spec.loader.exec_module(module)
+from spielerplus_client import attendance as module
 
 
 def panel(event_id=101, selected=True):

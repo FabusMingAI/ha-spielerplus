@@ -1,1 +1,0 @@
-"""SpielerPlus MCP bridge."""
