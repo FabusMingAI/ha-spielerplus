@@ -3,6 +3,7 @@
 import os, sys
 
 sys.path.insert(0, os.environ.get("HA_CONFIG", "/config"))
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase, main
@@ -10,12 +11,21 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import json
 from datetime import datetime
 from jinja2.sandbox import SandboxedEnvironment
-from homeassistant.core import HomeAssistant
+from homeassistant.auth import auth_manager_from_config
+from homeassistant.auth.const import GROUP_ID_ADMIN, GROUP_ID_USER
+from homeassistant.core import Context, HomeAssistant
+from homeassistant.exceptions import HomeAssistantError, Unauthorized
+from homeassistant.helpers import device_registry as dr
+from custom_components.spielerplus import async_setup
 from custom_components.spielerplus.config_flow import (
     SpielerPlusConfigFlow,
     reuse_account,
 )
-from custom_components.spielerplus.dashboard import build_family_dashboard
+from custom_components.spielerplus.dashboard import (
+    FILENAME,
+    MARKER,
+    build_family_dashboard,
+)
 
 URL = "https://www.spielerplus.de/events/ics?t=EXAMPLE&u=EXAMPLE"
 
@@ -24,10 +34,46 @@ class FamilyTests(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.directory = TemporaryDirectory()
         self.hass = HomeAssistant(self.directory.name)
+        dr.async_setup(self.hass)
+        self.hass.config_entries = SimpleNamespace(async_entries=lambda domain: [])
+        self.hass.auth = await auth_manager_from_config(self.hass, [], [])
+        await self.hass.auth.async_create_user("Test owner", group_ids=[GROUP_ID_ADMIN])
 
     async def asyncTearDown(self):
         await self.hass.async_stop()
         self.directory.cleanup()
+
+    async def call_rebuild_as(self, group_id):
+        user = await self.hass.auth.async_create_user(
+            "Dashboard test", group_ids=[group_id]
+        )
+        await self.hass.services.async_call(
+            "spielerplus",
+            "rebuild_dashboard",
+            {},
+            blocking=True,
+            context=Context(user_id=user.id),
+        )
+
+    async def test_dashboard_service_rejects_non_admin_without_writing(self):
+        await async_setup(self.hass, {})
+        with self.assertRaises(Unauthorized):
+            await self.call_rebuild_as(GROUP_ID_USER)
+        self.assertFalse((Path(self.directory.name) / FILENAME).exists())
+
+    async def test_dashboard_service_allows_admin_to_create_managed_file(self):
+        await async_setup(self.hass, {})
+        await self.call_rebuild_as(GROUP_ID_ADMIN)
+        path = Path(self.directory.name) / FILENAME
+        self.assertTrue(path.read_text().startswith(MARKER))
+
+    async def test_dashboard_service_preserves_foreign_file_even_for_admin(self):
+        path = Path(self.directory.name) / FILENAME
+        path.write_text("User-owned dashboard")
+        await async_setup(self.hass, {})
+        with self.assertRaises(HomeAssistantError):
+            await self.call_rebuild_as(GROUP_ID_ADMIN)
+        self.assertEqual(path.read_text(), "User-owned dashboard")
 
     def flow(self, member=None):
         flow = SpielerPlusConfigFlow()

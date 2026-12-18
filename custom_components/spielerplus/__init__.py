@@ -3,6 +3,7 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers import config_validation as cv
 from datetime import timedelta
 import logging
@@ -29,8 +30,8 @@ async def async_setup(hass, config):
             ) from None
 
     if not hass.services.has_service(DOMAIN, "rebuild_dashboard"):
-        hass.services.async_register(
-            DOMAIN, "rebuild_dashboard", rebuild, schema=vol.Schema({})
+        async_register_admin_service(
+            hass, DOMAIN, "rebuild_dashboard", rebuild, schema=vol.Schema({})
         )
     return True
 
