@@ -1,5 +1,12 @@
 # Changelog / Änderungsprotokoll
 
+## 0.4.1 — 2026-12-18
+
+- EN: Require administrator access for user calls to `spielerplus.rebuild_dashboard`; preserve the existing ownership-marker and symlink checks protecting other files.
+- DE: Administratorrechte für Benutzeraufrufe von `spielerplus.rebuild_dashboard` erforderlich; vorhandene Marker- und Symlink-Prüfungen zum Schutz fremder Dateien bleiben erhalten.
+- EN: Add runtime regression tests for administrator access and foreign-file preservation; align the device software version with the release.
+- DE: Laufzeittests für Administratorzugriff und den Schutz fremder Dateien ergänzt; Geräteversionsanzeige an das Release angeglichen.
+
 ## 0.4.0
 
 - Rename the HA repository to ha-spielerplus, retaining existing history.

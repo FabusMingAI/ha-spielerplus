@@ -3,7 +3,7 @@
 [![CI](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml)
 [![HACS / Hassfest](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.0)
+[![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.1)
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [English](README.md) · **Deutsch**
@@ -12,7 +12,7 @@ Nächstes Training, nächstes Spiel und die Sportwoche in Home Assistant. **Spie
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sportübersicht mit erfundenen Team- und Termindaten"></p>
 
-> **v0.4.0.** Benötigt Home Assistant 2026.10.1 oder neuer. Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Screenshots verwenden erfundene Daten. **Die optionale Konto-/Teilnahmeabfrage ist experimentell** und verwendet einen inoffiziellen HTML-Adapter; die reine Kalenderanbindung benötigt kein Kontopasswort.
+> **v0.4.1.** Benötigt Home Assistant 2026.10.1 oder neuer. Auf einer getrennten Home-Assistant-2026.10.1-Testinstanz auf Raspberry Pi / aarch64 geprüft. Screenshots verwenden erfundene Daten. **Die optionale Konto-/Teilnahmeabfrage ist experimentell** und verwendet einen inoffiziellen HTML-Adapter; die reine Kalenderanbindung benötigt kein Kontopasswort.
 
 > [!NOTE]
 > Ein unabhängiges, inoffizielles Projekt ohne Verbindung zu SpielerPlus. Die Kalenderanbindung verwendet ein privates Abonnement. Eine freiwillige Kontoanmeldung ergänzt lesende Teilnahmedaten; sie gibt keine Zu-/Absagen ab und ändert keine Termine.
@@ -145,7 +145,7 @@ Home Assistant benötigt keinen MCP-Server. Siehe [Migration](docs/MIGRATION.md)
 
 ## Entwicklung und Versionen
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md), [Changelog](CHANGELOG.md), [Release Notes v0.4.0](docs/releases/v0.4.0.md) und [Roadmap](ROADMAP.md). Issues und Pull Requests sind willkommen; bitte erfundene Beispiele verwenden und private URLs entfernen.
+Siehe [CONTRIBUTING.md](CONTRIBUTING.md), [Changelog](CHANGELOG.md), [Release Notes v0.4.1](docs/releases/v0.4.1.md) und [Roadmap](ROADMAP.md). Issues und Pull Requests sind willkommen; bitte erfundene Beispiele verwenden und private URLs entfernen.
 
 ## Lizenz
 

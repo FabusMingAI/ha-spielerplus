@@ -3,7 +3,7 @@
 [![CI](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml)
 [![HACS / Hassfest](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml)
 [![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.0)
+[![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **English** · [Deutsch](README.de.md)
@@ -12,7 +12,7 @@ Your next training, next match and sports week in Home Assistant. **SpielerPlus*
 
 <p><img src="docs/images/dashboard-overview.jpg" width="900" alt="Sports overview with fictional team and event data"></p>
 
-> **v0.4.0.** Requires Home Assistant 2026.10.1 or newer. Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. Screenshots use fictional data. **Optional account/attendance access is experimental** and depends on unofficial HTML parsing; calendar-only setup needs no account password.
+> **v0.4.1.** Requires Home Assistant 2026.10.1 or newer. Tested on a separate Home Assistant 2026.10.1 instance on Raspberry Pi / aarch64. Screenshots use fictional data. **Optional account/attendance access is experimental** and depends on unofficial HTML parsing; calendar-only setup needs no account password.
 
 > [!NOTE]
 > An independent, unofficial project. It is not affiliated with SpielerPlus. Calendar-only setup uses a private subscription. Optional account sign-in adds read-only attendance data; it never submits an RSVP or changes events.
@@ -145,7 +145,7 @@ Home Assistant does not need the MCP server. See [migration](docs/MIGRATION.md) 
 
 ## Development and releases
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [changelog](CHANGELOG.md), [v0.4.0 release notes](docs/releases/v0.4.0.md) and [roadmap](ROADMAP.md). Issues and pull requests are welcome; use fictional examples and remove private URLs.
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [changelog](CHANGELOG.md), [v0.4.1 release notes](docs/releases/v0.4.1.md) and [roadmap](ROADMAP.md). Issues and pull requests are welcome; use fictional examples and remove private URLs.
 
 ## License
 
