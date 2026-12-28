@@ -20,7 +20,7 @@
 - [ ] Persist change baselines/history across restart
 - [ ] Authenticated remote MCP gateway (tracked in the separate spielerplus-mcp repository)
 - [ ] Automatic dashboard setup with explicit ownership and customization preservation
-- [ ] HACS release packaging and catalogue submission
+- [x] HACS release packaging and [default catalogue inclusion](https://github.com/hacs/default/pull/15299)
 - [ ] Production deployment with backup, after explicit request
 
 Writing RSVPs, editing events and sending team messages are separate future features, not calendar-subscription capabilities. See [attendance research](docs/ATTENDANCE.md).

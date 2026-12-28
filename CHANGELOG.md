@@ -1,5 +1,10 @@
 # Changelog / Änderungsprotokoll
 
+## Unreleased / Unveröffentlicht
+
+- EN: Update English/German installation instructions and HACS badges after inclusion in the default catalogue: search for SpielerPlus directly in HACS; no custom repository required.
+- DE: Deutsche/englische Installationsanleitungen und HACS-Badges nach der Aufnahme in den Standardkatalog aktualisiert: SpielerPlus direkt in HACS suchen; kein benutzerdefiniertes Repository erforderlich.
+
 ## 0.4.1 — 2026-12-18
 
 - EN: Require administrator access for user calls to `spielerplus.rebuild_dashboard`; preserve the existing ownership-marker and symlink checks protecting other files.
