@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/ci.yml)
 [![HACS / Hassfest](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml/badge.svg)](https://github.com/FabusMingAI/ha-spielerplus/actions/workflows/validate.yml)
-[![HACS: Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![HACS: Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default/pull/15299)
 [![Version: 0.4.1](https://img.shields.io/badge/version-0.4.1-0f766e.svg)](https://github.com/FabusMingAI/ha-spielerplus/releases/tag/v0.4.1)
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -53,11 +53,11 @@ Die Screenshots stammen aus Home Assistant und verwenden [erfundene Demo-Entitä
 
 ## Installation
 
-### Benutzerdefiniertes HACS-Repository
+### HACS (empfohlen)
 
-Das Projekt ist **nicht im HACS-Standardkatalog** enthalten.
+SpielerPlus ist im **HACS-Standardkatalog** enthalten. Ein benutzerdefiniertes Repository ist nicht erforderlich.
 
-1. In HACS unter **Benutzerdefinierte Repositories** die Adresse `https://github.com/FabusMingAI/ha-spielerplus` mit Kategorie **Integration** hinzufügen.
+1. HACS öffnen und nach **SpielerPlus** suchen.
 2. **SpielerPlus** herunterladen und Home Assistant neu starten.
 3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → SpielerPlus Calendar** öffnen.
 
